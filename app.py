@@ -12,7 +12,6 @@ import pandas as pd
 import streamlit as st
 from scapy.all import Ether, IP, UDP, Raw, wrpcap
 
-# file paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOG_FILE = os.path.join(BASE_DIR, "logs", "alert.json")
 RULES_FILE = os.path.join(BASE_DIR, "rules", "local.rules")
@@ -85,7 +84,6 @@ def parse_rules(text):
             other.append(line)
             continue
 
-        # decode hex content if needed
         if content and content.startswith("|") and content.endswith("|"):
             try:
                 content = bytes.fromhex(content[1:-1]).decode("utf-8")
@@ -181,7 +179,7 @@ def build_rules_text(edited_rows, old_rows, other_lines, old_text):
     return "\n".join(lines) + "\n"
 
 
-# --- Streamlit UI ---
+# UI
 st.set_page_config(page_title="Snort IDS", layout="wide")
 st.sidebar.title("Snort IDS")
 page = st.sidebar.radio("Navigation", ["Alerts", "Test packet", "Rules"])
@@ -233,7 +231,6 @@ if page == "Alerts":
         if search_txt and "msg" in filtered.columns:
             filtered = filtered[filtered["msg"].fillna("").str.contains(search_txt, case=False)]
 
-        # newest first
         filtered = filtered.iloc[::-1]
 
         if len(filtered) > 0:
@@ -250,7 +247,6 @@ elif page == "Test packet":
 
     if send_btn:
         try:
-            # build a test udp packet with scapy
             ipaddress.IPv4Address(dest_ip.strip())
             pkt = Ether() / IP(src="127.0.0.1", dst=dest_ip.strip()) / UDP(sport=49152, dport=int(dest_port)) / Raw(load=contents.encode("utf-8"))
             temp_pcap = "/tmp/test_packet.pcap"
@@ -321,7 +317,6 @@ elif page == "Rules":
                 edited_rows = edited_df.fillna("").to_dict(orient="records")
                 new_text = build_rules_text(edited_rows, rows, other_lines, current_text)
 
-                # test rules with snort before overwriting
                 temp_rules = os.path.join(BASE_DIR, "rules", "temp_check.rules")
                 with open(temp_rules, "w") as f:
                     f.write(new_text)
