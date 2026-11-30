@@ -1,0 +1,8 @@
+UDP w/ Marker:
+printf 'IDS-LAB-MARKER' | nc -u -w1 127.0.0.1 49000
+
+ICMP echo request:
+ping -4 -c 1 127.0.0.1
+
+TCP connection attempt:
+nc -vz -w1 127.0.0.1 49001

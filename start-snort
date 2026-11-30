@@ -1,0 +1,10 @@
+mkdir -p logs
+touch logs/alert.json
+
+echo "Starting Snort live monitoring..."
+
+sudo /usr/local/bin/snort -q -k none -i lo \
+    --bpf 'not ((ip and udp) or (icmp and (icmp[0] = 8 or icmp[0] = 0)))' \
+    -c config/single-alert.lua -R rules/local.rules -A alert_json >> logs/alert.json &
+
+sudo "$(which python3)" live_udp.py

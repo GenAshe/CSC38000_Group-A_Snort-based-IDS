@@ -1,0 +1,4 @@
+alert icmp any any -> 127.0.0.1 any (msg:"LAB ICMP echo request"; itype:8; sid:1000001; rev:1;)
+alert udp any any -> 127.0.0.1 49000 (msg:"LAB UDP marker detected"; content:"|49 44 53 2d 4c 41 42 2d 4d 41 52 4b 45 52|"; sid:1000002; rev:1;)
+alert tcp any any -> 127.0.0.1 49001 (msg:"Local signature 1000003"; sid:1000003; rev:1;)
+alert udp any any -> 127.0.0.1 49003 (msg:"Local signature 1000004"; sid:1000004; rev:2;)

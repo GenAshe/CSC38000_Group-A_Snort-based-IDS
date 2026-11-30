@@ -1,0 +1,4 @@
+1) Install snort 3 and streamlit in a venv or other environment.
+2) Run the UI and test suite with streamlit run app.py inside the env and the app root directory.
+3) Activate the listener in a different terminal with to enable snort passive functionality.
+ - Note: Need to refresh alerts list to see new alert (or not) appear in the logs.

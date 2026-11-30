@@ -1,0 +1,6 @@
+{"timestamp": "2026-11-30T15:51:54.689964-05:00", "proto": "UDP", "src_ap": "127.0.0.1:39995", "dst_ap": "127.0.0.1:49001", "contents": "IDS-LAB-MARKER", "verdict": "No alert", "msg": "No signature matched"}
+{"timestamp": "11/30-15:52:00.645824", "pkt_num": 1, "proto": "UDP", "src_ap": "127.0.0.1:59539", "dst_ap": "127.0.0.1:49000", "rule": "1:1000002:1", "msg": "LAB UDP marker detected", "verdict": "Alert", "contents": "IDS-LAB-MARKER"}
+{"timestamp": "2026-11-30T15:54:03.746484-05:00", "proto": "UDP", "src_ap": "10.255.255.254:42090", "dst_ap": "10.255.255.254:53", "contents": "", "verdict": "No alert", "msg": "No signature matched"}
+{"timestamp": "2026-11-30T15:54:03.806638-05:00", "proto": "UDP", "src_ap": "10.255.255.254:42090", "dst_ap": "10.255.255.254:53", "contents": "", "verdict": "No alert", "msg": "No signature matched"}
+{"timestamp": "2026-11-30T15:54:03.874371-05:00", "proto": "UDP", "src_ap": "10.255.255.254:53", "dst_ap": "10.255.255.254:42090", "contents": "", "verdict": "No alert", "msg": "No signature matched"}
+{"timestamp": "2026-11-30T15:54:03.934261-05:00", "proto": "UDP", "src_ap": "10.255.255.254:53", "dst_ap": "10.255.255.254:42090", "contents": "", "verdict": "No alert", "msg": "No signature matched"}
