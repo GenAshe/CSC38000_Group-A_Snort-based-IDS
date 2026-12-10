@@ -1,3 +1,5 @@
+This repository contains Group A's (Gennadiy Ashurov, Karim Khalil, and Weijun Huang) Snort-based IDS project for CSC38000.
+
 Prerequisites: Linux, Conda, and the build dependencies for Snort 3 and DAQ.
 
 Functionality:
